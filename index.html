@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>まねきねこ メーカー</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4ece0; font-family: sans-serif; overflow: hidden; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #toolbar {
+    padding: 10px 16px; background: #b5413c; color: #fff;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  #toolbar h1 { font-size: 16px; margin: 0; margin-right: auto; }
+  #toolbar label { font-size: 13px; }
+  #toolbar input[type=file] { font-size: 13px; }
+  #toolbar button {
+    background: #fff; color: #b5413c; border: none; border-radius: 4px;
+    padding: 6px 12px; font-size: 13px; cursor: pointer;
+  }
+  #main { flex: 1; position: relative; display: flex; min-height: 0; }
+  #canvas-wrap { flex: 1; position: relative; }
+  #canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+  #hint {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    color: #886; font-size: 12px; background: rgba(255,255,255,0.6);
+    padding: 4px 10px; border-radius: 12px;
+  }
+  #editor {
+    width: 300px; flex-shrink: 0; background: #fff8ef; border-left: 2px solid #e3d4bd;
+    padding: 12px; overflow-y: auto; box-sizing: border-box;
+  }
+  #editor h2 { font-size: 13px; margin: 0 0 6px; color: #6b4a3a; }
+  #editor p.note { font-size: 11px; color: #998; margin: 0 0 10px; }
+  #layerList { margin-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+  .layer-row {
+    display: flex; align-items: center; gap: 6px; padding: 5px 6px;
+    border: 1px solid #e3d4bd; border-radius: 4px; background: #fff; cursor: pointer; font-size: 12px;
+  }
+  .layer-row.selected { border-color: #b5413c; background: #fdeceb; }
+  .layer-row img { width: 28px; height: 28px; object-fit: cover; border-radius: 3px; }
+  .layer-row .layer-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layer-row button { border: none; background: none; color: #b5413c; cursor: pointer; font-size: 14px; padding: 2px 4px; }
+  #layerControls { margin-top: 10px; font-size: 12px; }
+  #layerControls.hidden { display: none; }
+  #layerControls label { display: block; margin-top: 8px; }
+  #layerControls input[type=range] { width: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <h1>まねきねこメーカー</h1>
+    <label>イラストを追加: <input type="file" id="textureInput" accept="image/*" multiple></label>
+    <label><input type="checkbox" id="autoRotate" checked> 自動回転</label>
+    <button id="clearAllBtn">全部消す</button>
+  </div>
+  <div id="main">
+    <div id="canvas-wrap">
+      <div id="hint">猫の上をドラッグでイラスト移動 / それ以外をドラッグで回転 / スクロールでズーム</div>
+    </div>
+    <div id="editor">
+      <h2>貼り付けたイラスト</h2>
+      <p class="note">猫の上に貼られた画像を直接ドラッグすると位置がずれます。画像の上でホイールすると拡大縮小できます。複数の画像を重ねて配置できます。</p>
+      <div id="layerList"></div>
+      <div id="layerControls" class="hidden">
+        <label>回転
+          <input type="range" id="rotationSlider" min="-180" max="180" value="0">
+        </label>
+        <label>大きさ
+          <input type="range" id="scaleSlider" min="0.1" max="4" step="0.05" value="1">
+        </label>
+        <button id="bringFrontBtn">最前面へ</button>
+        <button id="deleteLayerBtn">このレイヤーを削除</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
